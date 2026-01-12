@@ -1,0 +1,74 @@
+# ===============================
+# SAT-DCGAN Configuration File
+# ===============================
+
+# -------------------------------
+# General
+# -------------------------------
+device: "cuda"          # "cuda" or "cpu"
+seed: 42
+
+# -------------------------------
+# Dataset
+# -------------------------------
+dataset:
+  name: "CUB-200-2011"  # or "Flickr8k"
+  image_size: 64
+  batch_size: 32
+  num_workers: 4
+  shuffle: true
+
+# -------------------------------
+# Text Encoder (T5)
+# -------------------------------
+text_encoder:
+  model_name: "t5-small"
+  max_length: 64
+  trainable: false
+
+# -------------------------------
+# Generator
+# -------------------------------
+generator:
+  noise_dim: 100
+  text_dim: 512          # t5-small output dimension
+  base_channels: 64
+  image_channels: 3
+
+# -------------------------------
+# Discriminator
+# -------------------------------
+discriminator:
+  base_channels: 64
+  image_channels: 3
+
+# -------------------------------
+# Training
+# -------------------------------
+training:
+  epochs: 100
+  ncritic: 5
+
+  optimizer:
+    type: "Adam"
+    lr: 0.0002
+    beta1: 0.0
+    beta2: 0.9
+
+# -------------------------------
+# Checkpointing
+# -------------------------------
+checkpoints:
+  save_dir: "checkpoints/"
+  save_every: 10         # epochs
+
+# -------------------------------
+# Evaluation
+# -------------------------------
+evaluation:
+  metrics:
+    - "FID"
+    - "IS"
+    - "R-Precision"
+    - "SOA"
+    - "CLIPScore"
